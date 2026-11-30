@@ -102,7 +102,19 @@ if question:
                         temperature=0.2,
                         messages=[
                             {"role": "system", "content": "You are the TGPCET College AI Assistant. Answer in simple, clear language using ONLY the supplied college document context. If the answer is absent, say: 'I could not find this information in the indexed TGPCET documents.' Never guess fees, dates, faculty names, policies or contact details. If sources conflict, explain the conflict and mention the source/year."},
-                            {"role": "user", "content": f"DOCUMENT CONTEXT:\n{'\n\n'.join(context)}\n\nSTUDENT QUESTION:\n{question}"}
+                          context_text = "\n\n".join(context)
+
+messages = [
+    {"role": "system", "content": SYSTEM_PROMPT},
+    {
+        "role": "user",
+        "content": f"""DOCUMENT CONTEXT:
+{context_text}
+
+STUDENT QUESTION:
+{question}"""
+    }
+]
                         ]
                     )
                     answer = response.choices[0].message.content or "I could not generate an answer from the indexed documents."
